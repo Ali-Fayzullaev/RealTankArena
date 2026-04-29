@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 
 const HOTSPOT_INFO = {
   'fpv-camera': {
@@ -39,6 +40,10 @@ export function initTankScene() {
 
   const scene = new THREE.Scene()
   scene.fog = new THREE.FogExp2(0x050a0e, 0.03)
+
+  // ── Environment map for PBR materials (prevents black metal on mobile) ──
+  const pmrem = new THREE.PMREMGenerator(renderer)
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture
 
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100)
   camera.position.set(4.2, 3.1, 6)
@@ -159,11 +164,16 @@ export function initTankScene() {
           child.castShadow = true
           child.receiveShadow = true
           if (child.material) {
-            child.material.envMapIntensity = 1.2
-            if (child.material.metalness !== undefined) {
-              child.material.metalness = Math.max(child.material.metalness, 0.4)
-              child.material.roughness = Math.min(child.material.roughness ?? 0.5, 0.7)
-            }
+            const mats = Array.isArray(child.material) ? child.material : [child.material]
+            mats.forEach((mat) => {
+              mat.envMapIntensity = 1.4
+              if (mat.metalness !== undefined) {
+                // Avoid forcing high metalness on mobile (causes black look without strong env)
+                mat.metalness = Math.min(mat.metalness ?? 0.5, 0.85)
+                mat.roughness = Math.max(Math.min(mat.roughness ?? 0.5, 0.75), 0.35)
+              }
+              mat.needsUpdate = true
+            })
           }
         }
       })

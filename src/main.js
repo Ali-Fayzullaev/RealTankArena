@@ -28,6 +28,25 @@ window.addEventListener('scroll', () => {
 // HERO animations (entrance)
 // ═══════════════════════════════════════
 function initHero() {
+  // Force-play hero video on mobile (iOS Safari sometimes ignores autoplay)
+  const heroVideo = document.getElementById('hero-video')
+  if (heroVideo) {
+    heroVideo.muted = true
+    heroVideo.setAttribute('muted', '')
+    heroVideo.setAttribute('playsinline', '')
+    const tryPlay = () => {
+      const p = heroVideo.play()
+      if (p && typeof p.catch === 'function') p.catch(() => {})
+    }
+    tryPlay()
+    document.addEventListener('touchstart', tryPlay, { once: true, passive: true })
+    document.addEventListener('click', tryPlay, { once: true })
+    heroVideo.addEventListener('loadeddata', tryPlay)
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) tryPlay()
+    })
+  }
+
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
   tl.to('#hero-tag',   { opacity: 1, y: 0, duration: 0.8, delay: 0.3 })

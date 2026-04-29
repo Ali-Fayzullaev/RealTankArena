@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 
 let bgInitialized = false
 
@@ -23,6 +24,10 @@ export function initBgTankScene() {
   renderer.setClearColor(0x000000, 0)
 
   const scene = new THREE.Scene()
+
+  // Environment map so PBR metal doesn't render black on mobile
+  const pmrem = new THREE.PMREMGenerator(renderer)
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture
 
   const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 200)
   camera.position.set(7, 3, 9)
