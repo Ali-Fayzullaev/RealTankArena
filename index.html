@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RTA — Real Tank Arena | Инвестиционная платформа</title>
+    <meta name="description" content="Управляй настоящим танком онлайн из любой точки мира. Революционная игровая платформа — реальные танки, реальные сражения." />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="bg-bg text-text font-inter overflow-x-hidden">
+
+    <!-- Sticky mobile CTA -->
+    <div id="sticky-cta" class="sticky-cta">
+      <a href="#contact" class="btn-primary w-full text-center text-base py-3">Стать инвестором</a>
+    </div>
+
+    <!-- Background tank canvas (all sections except hero) -->
+    <canvas id="bg-tank-canvas"></canvas>
+
+    <!-- ═══════════════════════════════════════════
+         NAV
+    ═══════════════════════════════════════════ -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 py-4 transition-all duration-300">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <div class="font-orbitron font-bold text-xl tracking-widest">
+          <span class="text-accent">RTA</span>
+          <span class="text-text/60 text-sm ml-2">REAL TANK ARENA</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8 text-sm font-inter text-muted">
+          <a href="#how" class="hover:text-accent transition-colors">Концепция</a>
+          <a href="#arena" class="hover:text-accent transition-colors">Арена</a>
+          <a href="#tech" class="hover:text-accent transition-colors">Технологии</a>
+          <a href="#market" class="hover:text-accent transition-colors">Рынок</a>
+          <a href="#roadmap" class="hover:text-accent transition-colors">Roadmap</a>
+          <a href="#invest" class="hover:text-accent transition-colors">Инвестиции</a>
+        </div>
+        <a href="#contact" class="btn-primary hidden md:block">Стать инвестором</a>
+      </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 1 — HERO
+    ═══════════════════════════════════════════ -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <!-- Background video -->
+      <video class="absolute inset-0 w-full h-full object-cover z-0 opacity-30" autoplay muted loop playsinline>
+        <source src="/videos/video4.mp4" type="video/mp4" />
+      </video>
+
+      <!-- Background gradient layers (over video) -->
+      <div class="absolute inset-0 z-0" style="
+        background:
+          radial-gradient(ellipse at 20% 30%, rgba(0,255,136,0.12), transparent 50%),
+          radial-gradient(ellipse at 80% 70%, rgba(255,68,0,0.08), transparent 50%),
+          linear-gradient(180deg, rgba(5,10,14,0.6) 0%, rgba(3,6,8,0.8) 100%);
+      "></div>
+
+      <!-- Grid + scanlines -->
+      <div class="absolute inset-0 grid-overlay z-10 opacity-15 pointer-events-none"></div>
+      <div class="absolute inset-0 scanlines z-10 pointer-events-none"></div>
+
+      <!-- Dark vignette -->
+      <div class="absolute inset-0 z-10 pointer-events-none" style="background: radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(5,10,14,0.7) 100%);"></div>
+
+      <!-- HUD corner brackets -->
+      <div class="hud-corner hud-tl"></div>
+      <div class="hud-corner hud-tr"></div>
+      <div class="hud-corner hud-bl"></div>
+      <div class="hud-corner hud-br"></div>
+
+      <!-- HUD floating tags -->
+      <div class="hud-tag hud-tag-left hidden lg:block">
+        <div class="hud-tag-label">STATUS</div>
+        <div class="hud-tag-value"><span class="pulse-dot"></span>LIVE · ARENA-01</div>
+        <div class="hud-tag-label mt-2">REGION</div>
+        <div class="hud-tag-value">MOSCOW · RU</div>
+      </div>
+      <div class="hud-tag hud-tag-right hidden lg:block" style="animation-delay:1.2s">
+        <div class="hud-tag-label">LATENCY</div>
+        <div class="hud-tag-value text-accent">&lt; 28 MS</div>
+        <div class="hud-tag-label mt-2">PLAYERS</div>
+        <div class="hud-tag-value">1,284 ONLINE</div>
+      </div>
+
+      <!-- Content -->
+      <div class="relative z-20 text-center px-6 max-w-5xl mx-auto">
+        <div id="hero-tag" class="inline-flex items-center gap-2 bg-accent/10 border border-accent/30 rounded-full px-4 py-2 mb-8 opacity-0">
+          <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+          <span class="text-accent text-xs font-orbitron tracking-widest uppercase">Революционная игровая платформа</span>
+        </div>
+
+        <h1 id="hero-title" class="font-orbitron font-black text-5xl md:text-7xl lg:text-8xl leading-none mb-6 opacity-0">
+          <span class="block">УПРАВЛЯЙ</span>
+          <span class="block text-accent glitch-text" data-text="НАСТОЯЩИМ">НАСТОЯЩИМ</span>
+          <span class="block">ТАНКОМ</span>
+          <span class="block text-text/50">ОНЛАЙН</span>
+        </h1>
+
+        <p id="hero-sub" class="text-muted text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed opacity-0">
+          Реальные танки. Реальные сражения. Управление из любой точки мира.
+        </p>
+
+        <div id="hero-cta" class="flex flex-col sm:flex-row items-center justify-center gap-4 opacity-0">
+          <a href="#contact" class="btn-primary text-lg px-8 py-4">
+            <span>Стать инвестором</span>
+            <svg class="w-5 h-5 ml-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="#how" class="btn-ghost text-lg px-8 py-4">
+            Узнать больше
+          </a>
+        </div>
+
+        <!-- Stats bar -->
+        <div id="hero-stats" class="mt-20 grid grid-cols-3 gap-6 max-w-lg mx-auto opacity-0">
+          <div class="text-center border-r border-border">
+            <div class="font-orbitron text-2xl font-bold text-accent">0</div>
+            <div class="text-muted text-xs mt-1">конкурентов</div>
+          </div>
+          <div class="text-center border-r border-border">
+            <div class="font-orbitron text-2xl font-bold text-accent">3.2B</div>
+            <div class="text-muted text-xs mt-1">геймеров в мире</div>
+          </div>
+          <div class="text-center">
+            <div class="font-orbitron text-2xl font-bold text-accent">$180B</div>
+            <div class="text-muted text-xs mt-1">рынок геймдева</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 opacity-60">
+        <span class="text-muted text-xs font-orbitron tracking-widest">SCROLL</span>
+        <div class="scroll-indicator"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 2 — HOW IT WORKS
+    ═══════════════════════════════════════════ -->
+    <section id="how" class="py-32 px-6 relative">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="section-header text-center mb-20">
+          <span class="section-tag">Принцип работы</span>
+          <h2 class="font-orbitron font-bold text-4xl md:text-5xl mt-4">КАК ЭТО РАБОТАЕТ</h2>
+          <p class="text-muted mt-4 max-w-xl mx-auto">Три шага от дивана до боевой башни настоящего танка</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 mb-24">
+          <!-- Step 1 -->
+          <div class="how-card" data-step="1">
+            <div class="step-number">01</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="14" width="32" height="24" rx="3" stroke="#00FF88" stroke-width="2"/>
+                <circle cx="24" cy="26" r="5" stroke="#00FF88" stroke-width="2"/>
+                <path d="M18 14V10M30 14V10" stroke="#00FF88" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="font-orbitron font-bold text-xl mb-3">Подключись</h3>
+            <p class="text-muted text-sm leading-relaxed">Открой браузер или мобильное приложение. Выбери арену и свободный танк. Никаких загрузок — работает везде.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="how-card" data-step="2">
+            <div class="step-number">02</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="10" stroke="#00FF88" stroke-width="2"/>
+                <circle cx="24" cy="24" r="3" fill="#00FF88"/>
+                <path d="M24 6V10M24 38V42M6 24H10M38 24H42" stroke="#00FF88" stroke-width="2" stroke-linecap="round"/>
+                <path d="M11.5 11.5L14.3 14.3M33.7 33.7L36.5 36.5M36.5 11.5L33.7 14.3M14.3 33.7L11.5 36.5" stroke="#00FF88" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="font-orbitron font-bold text-xl mb-3">Управляй</h3>
+            <p class="text-muted text-sm leading-relaxed">Клавиатура, геймпад или джойстик. Вид от первого лица через FPV-камеру танка. Задержка менее 50мс.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="how-card" data-step="3">
+            <div class="step-number">03</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 28L16 20L22 26L32 16L40 24" stroke="#FF4400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M36 10L42 10L42 16" stroke="#FF4400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="16" cy="36" r="4" stroke="#FF4400" stroke-width="2"/>
+                <circle cx="34" cy="36" r="4" stroke="#FF4400" stroke-width="2"/>
+                <path d="M20 36H30" stroke="#FF4400" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3 class="font-orbitron font-bold text-xl mb-3">Сражайся</h3>
+            <p class="text-muted text-sm leading-relaxed">Настоящий танк движется, разворачивает башню и открывает огонь. Это не симуляция — это реальность.</p>
+          </div>
+        </div>
+
+        <!-- Flow diagram -->
+        <div class="flow-diagram" id="flow-diagram">
+          <div class="flow-node">
+            <div class="flow-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+            </div>
+            <span>Игрок</span>
+          </div>
+          <div class="flow-line" id="flow-line-1"></div>
+          <div class="flow-node">
+            <div class="flow-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+            </div>
+            <span>Интернет</span>
+          </div>
+          <div class="flow-line" id="flow-line-2"></div>
+          <div class="flow-node">
+            <div class="flow-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h5M11 16.5h5"/></svg>
+            </div>
+            <span>Сервер RTA</span>
+          </div>
+          <div class="flow-line" id="flow-line-3"></div>
+          <div class="flow-node">
+            <div class="flow-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="7" rx="1"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/><path d="M9 11V7h6v4M14 7l5-3"/></svg>
+            </div>
+            <span>Танк</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 2.5 — BATTLE ARENA (3D)
+    ═══════════════════════════════════════════ -->
+    <section id="arena" class="py-32 px-6 relative overflow-hidden">
+      <!-- ambient background glow -->
+      <div class="absolute inset-0 pointer-events-none"
+           style="background: radial-gradient(ellipse at 20% 50%, rgba(0,255,136,0.08), transparent 50%),
+                              radial-gradient(ellipse at 80% 50%, rgba(255,68,0,0.06), transparent 50%);"></div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="section-header text-center mb-16">
+          <span class="section-tag">Боевая арена</span>
+          <h2 class="font-orbitron font-bold text-4xl md:text-6xl mt-4">
+            <span>РЕАЛЬНОЕ </span><span class="text-accent">ПОЛЕ БОЯ</span>
+          </h2>
+          <p class="text-muted mt-4 max-w-2xl mx-auto">
+            4 танка. 40×40 метров. Препятствия, укрытия, тактика.
+            Вживую наблюдай за боем сверху или подключайся как игрок.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-5 gap-8 items-center">
+          <!-- Arena 3D canvas -->
+          <div class="lg:col-span-3 relative">
+            <div id="arena-canvas-wrapper" class="relative w-full aspect-square lg:aspect-[4/3] rounded-2xl overflow-hidden border border-accent/20 bg-bg">
+              <canvas id="arena-canvas" class="w-full h-full"></canvas>
+
+              <!-- Arena HUD corners -->
+              <div class="arena-hud-corner arena-hud-tl"></div>
+              <div class="arena-hud-corner arena-hud-tr"></div>
+              <div class="arena-hud-corner arena-hud-bl"></div>
+              <div class="arena-hud-corner arena-hud-br"></div>
+
+              <!-- Top-left info -->
+              <div class="absolute top-4 left-4 z-10 font-orbitron text-xs tracking-widest">
+                <div class="text-accent flex items-center gap-2">
+                  <span class="pulse-dot"></span>
+                  LIVE · ARENA-01
+                </div>
+                <div class="text-muted mt-1">MOSCOW REGION</div>
+              </div>
+
+              <!-- Top-right info -->
+              <div class="absolute top-4 right-4 z-10 text-right font-orbitron text-xs tracking-widest">
+                <div class="text-accent">4 / 8 TANKS</div>
+                <div class="text-muted mt-1">SPECTATORS: 1,284</div>
+              </div>
+
+              <!-- Bottom-left legend -->
+              <div class="absolute bottom-4 left-4 z-10 space-y-1">
+                <div class="flex items-center gap-2 text-xs font-orbitron">
+                  <span class="w-2 h-2 rounded-full" style="background:#00FF88;box-shadow:0 0 8px #00FF88"></span>
+                  <span class="text-muted">ALPHA TEAM</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-orbitron">
+                  <span class="w-2 h-2 rounded-full" style="background:#FF4400;box-shadow:0 0 8px #FF4400"></span>
+                  <span class="text-muted">BRAVO TEAM</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-orbitron">
+                  <span class="w-2 h-2 rounded-full" style="background:#00CCFF;box-shadow:0 0 8px #00CCFF"></span>
+                  <span class="text-muted">DELTA TEAM</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-orbitron">
+                  <span class="w-2 h-2 rounded-full" style="background:#FFCC00;box-shadow:0 0 8px #FFCC00"></span>
+                  <span class="text-muted">GAMMA TEAM</span>
+                </div>
+              </div>
+
+              <!-- Bottom-right timer -->
+              <div class="absolute bottom-4 right-4 z-10 text-right">
+                <div class="font-orbitron text-2xl font-bold text-accent" id="arena-timer">05:42</div>
+                <div class="font-orbitron text-xs text-muted tracking-widest">MATCH TIME</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Arena features -->
+          <div class="lg:col-span-2 space-y-4">
+            <div class="arena-feature">
+              <div class="arena-feature-num">01</div>
+              <div>
+                <h4 class="font-orbitron font-bold text-lg">Реальная физика</h4>
+                <p class="text-muted text-sm mt-1">Настоящие столкновения, отскоки, повреждения брони</p>
+              </div>
+            </div>
+            <div class="arena-feature">
+              <div class="arena-feature-num">02</div>
+              <div>
+                <h4 class="font-orbitron font-bold text-lg">Мульти-камера</h4>
+                <p class="text-muted text-sm mt-1">FPV, вид сверху, камера-спутник. Переключайся на лету.</p>
+              </div>
+            </div>
+            <div class="arena-feature">
+              <div class="arena-feature-num">03</div>
+              <div>
+                <h4 class="font-orbitron font-bold text-lg">Командные бои</h4>
+                <p class="text-muted text-sm mt-1">2v2, 4v4 или battle royale до 8 танков одновременно</p>
+              </div>
+            </div>
+            <div class="arena-feature">
+              <div class="arena-feature-num">04</div>
+              <div>
+                <h4 class="font-orbitron font-bold text-lg">Трансляции</h4>
+                <p class="text-muted text-sm mt-1">Режим зрителя для e-sports турниров и платных подписок</p>
+              </div>
+            </div>
+
+            <a href="#contact" class="btn-primary w-full mt-6 text-center block">Увидеть в действии</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 3 — TECHNOLOGY (3D Tank)
+    ═══════════════════════════════════════════ -->
+    <section id="tech" class="py-32 px-6 relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-card/50 to-transparent"></div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="section-header text-center mb-16">
+          <span class="section-tag">Инженерия</span>
+          <h2 class="font-orbitron font-bold text-4xl md:text-5xl mt-4">
+            <span>ТЕХНОЛОГИИ </span><span class="text-accent">ПОД КАПОТОМ</span>
+          </h2>
+          <p class="text-muted mt-4 max-w-2xl mx-auto">
+            4 года R&D. 12 патентов. Собственная низкоуровневая прошивка и видеопайплайн &lt;30 мс.
+            <span class="text-accent">Кликни на точки</span> — это не рендер, это настоящая разборка.
+          </p>
+
+          <!-- Tech vitals bar -->
+          <div class="tech-vitals mt-8">
+            <div class="tech-vital">
+              <div class="tech-vital-label">UPTIME</div>
+              <div class="tech-vital-value text-accent">99.97%</div>
+            </div>
+            <div class="tech-vital-divider"></div>
+            <div class="tech-vital">
+              <div class="tech-vital-label">PATENTS</div>
+              <div class="tech-vital-value">12</div>
+            </div>
+            <div class="tech-vital-divider"></div>
+            <div class="tech-vital">
+              <div class="tech-vital-label">ENGINEERS</div>
+              <div class="tech-vital-value">24</div>
+            </div>
+            <div class="tech-vital-divider"></div>
+            <div class="tech-vital">
+              <div class="tech-vital-label">R&amp;D</div>
+              <div class="tech-vital-value">4 YRS</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <!-- 3D Canvas -->
+          <div class="relative">
+            <!-- Model label -->
+            <div class="tech-model-label">
+              <div class="text-xs text-muted font-orbitron tracking-widest">MODEL</div>
+              <div class="text-accent font-orbitron font-bold">RTA-M1 · GEN II</div>
+            </div>
+
+            <div id="tank-canvas-wrapper" class="tech-tank-shell relative w-full aspect-square max-w-xl mx-auto">
+              <canvas id="tank-canvas" class="w-full h-full rounded-2xl"></canvas>
+              <div class="tank-hud-corner tank-hud-tl"></div>
+              <div class="tank-hud-corner tank-hud-tr"></div>
+              <div class="tank-hud-corner tank-hud-bl"></div>
+              <div class="tank-hud-corner tank-hud-br"></div>
+              <!-- Hotspot points -->
+              <div class="hotspot" id="hotspot-camera" style="top:30%; left:70%;" data-info="fpv-camera">
+                <div class="hotspot-dot"></div>
+                <div class="hotspot-ring"></div>
+              </div>
+              <div class="hotspot" id="hotspot-gun" style="top:40%; left:75%;" data-info="gun">
+                <div class="hotspot-dot"></div>
+                <div class="hotspot-ring"></div>
+              </div>
+              <div class="hotspot" id="hotspot-antenna" style="top:20%; left:50%;" data-info="antenna">
+                <div class="hotspot-dot"></div>
+                <div class="hotspot-ring"></div>
+              </div>
+              <div class="hotspot" id="hotspot-drive" style="top:70%; left:40%;" data-info="drive">
+                <div class="hotspot-dot"></div>
+                <div class="hotspot-ring"></div>
+              </div>
+            </div>
+
+            <!-- Hotspot info popup -->
+            <div id="hotspot-popup" class="hotspot-popup hidden">
+              <div id="hotspot-popup-content"></div>
+            </div>
+
+            <!-- Interactive hint (floating pill) -->
+            <div class="tech-hint">
+              <div class="tech-hint-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6.5 6.5l11 11M21 21l-6-6M3 3l6 6"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </div>
+              <div class="tech-hint-body">
+                <div class="tech-hint-title">Интерактивная модель</div>
+                <div class="tech-hint-desc">Вращай мышью · клик по <span class="tech-hint-dot"></span> точкам</div>
+              </div>
+              <div class="tech-hint-shine"></div>
+            </div>
+          </div>
+
+          <!-- Tech specs -->
+          <div class="space-y-6">
+            <div class="tech-spec-card" id="spec-fpv-camera">
+              <div class="tech-spec-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h3l2-2h4l2 2h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </div>
+              <div>
+                <h4 class="font-orbitron font-bold text-accent mb-1">FPV Камера</h4>
+                <p class="text-muted text-sm">4K камера с широким углом обзора и поворотным механизмом. Потоковая передача в реальном времени с задержкой &lt;30мс.</p>
+              </div>
+            </div>
+            <div class="tech-spec-card" id="spec-gun">
+              <div class="tech-spec-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+              </div>
+              <div>
+                <h4 class="font-orbitron font-bold text-accent mb-1">Система прицеливания</h4>
+                <p class="text-muted text-sm">Лазерный дальномер + система стабилизации башни. Точность поражения до 95% на дальности 50 метров.</p>
+              </div>
+            </div>
+            <div class="tech-spec-card" id="spec-antenna">
+              <div class="tech-spec-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 0 1 14 0M2 12a10 10 0 0 1 20 0M8.5 12a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M12 14v8M9 22h6"/></svg>
+              </div>
+              <div>
+                <h4 class="font-orbitron font-bold text-accent mb-1">5G / LTE Модуль</h4>
+                <p class="text-muted text-sm">Дублированный канал связи: основной 5G + резервный LTE. Автоматическое переключение при потере сигнала.</p>
+              </div>
+            </div>
+            <div class="tech-spec-card" id="spec-drive">
+              <div class="tech-spec-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-orbitron font-bold text-accent mb-1">Электропривод</h4>
+                <p class="text-muted text-sm">Гусеничный электропривод с независимым управлением каждой гусеницей. Скорость до 20 км/ч, радиус разворота 0м.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 4 — MARKET
+    ═══════════════════════════════════════════ -->
+    <section id="market" class="py-32 px-6">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="section-header text-center mb-20">
+          <span class="section-tag">Возможность</span>
+          <h2 class="font-orbitron font-bold text-4xl md:text-5xl mt-4">РЫНОК</h2>
+          <p class="text-muted mt-4 max-w-xl mx-auto">Мы находимся на пересечении трёх огромных рынков</p>
+        </div>
+
+        <!-- Big numbers -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20">
+          <div class="market-stat-card">
+            <div class="font-orbitron font-black text-4xl md:text-5xl text-accent counter" data-target="180" data-suffix="B$">0</div>
+            <div class="text-muted text-sm mt-2">объём рынка<br/>геймдева</div>
+          </div>
+          <div class="market-stat-card">
+            <div class="font-orbitron font-black text-4xl md:text-5xl text-accent counter" data-target="3.2" data-suffix="B" data-float="true">0</div>
+            <div class="text-muted text-sm mt-2">геймеров<br/>в мире</div>
+          </div>
+          <div class="market-stat-card">
+            <div class="font-orbitron font-black text-4xl md:text-5xl text-accent counter" data-target="12" data-suffix="B$">0</div>
+            <div class="text-muted text-sm mt-2">военные<br/>симуляторы</div>
+          </div>
+          <div class="market-stat-card border-danger/30 bg-danger/5">
+            <div class="font-orbitron font-black text-4xl md:text-5xl text-danger">0</div>
+            <div class="text-muted text-sm mt-2">прямых<br/>конкурентов</div>
+          </div>
+        </div>
+
+        <!-- Why now -->
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="why-card">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+            </div>
+            <h4 class="font-orbitron font-bold mb-3">5G Революция</h4>
+            <p class="text-muted text-sm leading-relaxed">Глобальное развёртывание 5G сетей сделало возможным управление физическими объектами в реальном времени из любой точки мира.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 0 1 20 0v5a3 3 0 0 1-3 3h-2v-7h5M2 12v5a3 3 0 0 0 3 3h2v-7H2"/><path d="M8 9l4 3 4-3"/></svg>
+            </div>
+            <h4 class="font-orbitron font-bold mb-3">E-sports Бум</h4>
+            <p class="text-muted text-sm leading-relaxed">Аудитория киберспорта превысила 600 миллионов человек. RTA создаёт абсолютно новый жанр: "Real-Sports Gaming".</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+            </div>
+            <h4 class="font-orbitron font-bold mb-3">Уникальность</h4>
+            <p class="text-muted text-sm leading-relaxed">Патентуемая технология. Нулевая конкуренция в сегменте. Первый выход на рынок даёт преимущество на годы вперёд.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 5 — PRODUCT SHOWCASE
+    ═══════════════════════════════════════════ -->
+    <section id="showcase" class="py-32 relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-card/30 to-transparent"></div>
+      <div class="absolute inset-0 pointer-events-none"
+           style="background: radial-gradient(ellipse at 50% 40%, rgba(0,255,136,0.07), transparent 60%);"></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="section-header text-center mb-16">
+          <span class="section-tag">Продукт</span>
+          <h2 class="font-orbitron font-bold text-4xl md:text-5xl mt-4">
+            <span>НАША </span><span class="text-accent">ПЛАТФОРМА</span>
+          </h2>
+          <p class="text-muted mt-4 max-w-2xl mx-auto">
+            Одна экосистема, четыре интерфейса. Играй, смотри, управляй, монетизируй —
+            с любого устройства, в любой точке мира.
+          </p>
+        </div>
+
+        <!-- Laptop mockup -->
+        <div class="device-laptop" id="showcase-laptop">
+          <div class="device-laptop-screen">
+            <!-- Browser chrome -->
+            <div class="browser-chrome">
+              <div class="browser-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="browser-url">
+                <svg class="w-3 h-3 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 7v6c0 5 4 9 8 9s8-4 8-9V7z"/></svg>
+                <span>play.rta-platform.com/arena/moscow-01</span>
+              </div>
+              <div class="browser-live">
+                <span class="pulse-dot"></span>LIVE
+              </div>
+            </div>
+            <!-- Screenshot only -->
+            <div class="laptop-viewport" style="background-image: url('/platform-screenshot.png'); background-size: cover; background-position: center;"></div>
+          </div>
+          <div class="device-laptop-base"></div>
+        </div>
+
+        <!-- 4 Platform modes (below mockup) -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mt-20">
+          <div class="platform-mode">
+            <div class="platform-mode-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+            </div>
+            <div class="platform-mode-num">01 · PILOT</div>
+            <h4 class="font-orbitron font-bold text-lg mt-2">Пилот</h4>
+            <p class="text-muted text-sm mt-2">FPV-управление танком с полным HUD, лазерный прицел, тактическая связь с командой.</p>
+          </div>
+
+          <div class="platform-mode">
+            <div class="platform-mode-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h18"/></svg>
+            </div>
+            <div class="platform-mode-num">02 · TACTICAL</div>
+            <h4 class="font-orbitron font-bold text-lg mt-2">Тактика</h4>
+            <p class="text-muted text-sm mt-2">Вид сверху. Приказы команде, маркеры на карте, план атаки в реальном времени.</p>
+          </div>
+
+          <div class="platform-mode">
+            <div class="platform-mode-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7zM14 5H3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/></svg>
+            </div>
+            <div class="platform-mode-num">03 · SPECTATOR</div>
+            <h4 class="font-orbitron font-bold text-lg mt-2">Зритель</h4>
+            <p class="text-muted text-sm mt-2">Смотри матчи в 4K с мульти-камер. Ставки, прогнозы, поддержка любимых команд.</p>
+          </div>
+
+          <div class="platform-mode">
+            <div class="platform-mode-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
+            </div>
+            <div class="platform-mode-num">04 · CREATOR</div>
+            <h4 class="font-orbitron font-bold text-lg mt-2">Автор</h4>
+            <p class="text-muted text-sm mt-2">Свои турниры, подписки, донаты. Стримы на YouTube и Twitch в один клик.</p>
+          </div>
+        </div>
+
+        <!-- Platform stats -->
+        <div class="platform-stats mt-16">
+          <div class="platform-stat">
+            <div class="platform-stat-value">4</div>
+            <div class="platform-stat-label">Платформы</div>
+          </div>
+          <div class="platform-stat">
+            <div class="platform-stat-value">&lt;28<span class="text-lg">ms</span></div>
+            <div class="platform-stat-label">Задержка</div>
+          </div>
+          <div class="platform-stat">
+            <div class="platform-stat-value">4K<span class="text-lg">/60</span></div>
+            <div class="platform-stat-label">Видео</div>
+          </div>
+          <div class="platform-stat">
+            <div class="platform-stat-value">99.97<span class="text-lg">%</span></div>
+            <div class="platform-stat-label">Uptime</div>
+          </div>
+          <div class="platform-stat">
+            <div class="platform-stat-value">24/7</div>
+            <div class="platform-stat-label">Онлайн</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 6 — ROADMAP
+    ═══════════════════════════════════════════ -->
+    <section id="roadmap" class="py-32 px-6">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="section-header text-center mb-20">
+          <span class="section-tag">Стратегия</span>
+          <h2 class="font-orbitron font-bold text-4xl md:text-5xl mt-4">ПЛАН РАЗВИТИЯ</h2>
+        </div>
+
+        <div class="roadmap-timeline" id="roadmap-timeline">
+          <div class="roadmap-line-bg">
+            <div class="roadmap-line-fill" id="roadmap-line-fill"></div>
+          </div>
+
+          <div class="roadmap-item completed" data-index="0">
+            <div class="roadmap-dot completed-dot"></div>
+            <div class="roadmap-card">
+              <div class="roadmap-period text-accent">Q1 2025</div>
+              <h4 class="font-orbitron font-bold mt-1">Прототип MVP</h4>
+              <p class="text-muted text-sm mt-2">Первый рабочий танк с удалённым управлением. Подтверждение концепции.</p>
+              <div class="roadmap-status done">✓ Выполнено</div>
+            </div>
+          </div>
+
+          <div class="roadmap-item completed" data-index="1">
+            <div class="roadmap-dot completed-dot"></div>
+            <div class="roadmap-card">
+              <div class="roadmap-period text-accent">Q2 2025</div>
+              <h4 class="font-orbitron font-bold mt-1">Закрытое бета</h4>
+              <p class="text-muted text-sm mt-2">Тестирование с первыми 100 игроками. Оптимизация задержки и управления.</p>
+              <div class="roadmap-status done">✓ Выполнено</div>
+            </div>
+          </div>
+
+          <div class="roadmap-item active" data-index="2">
+            <div class="roadmap-dot active-dot"></div>
+            <div class="roadmap-card active-card">
+              <div class="roadmap-period text-accent">Q3 2025</div>
+              <h4 class="font-orbitron font-bold mt-1">Публичный запуск</h4>
+              <p class="text-muted text-sm mt-2">Открытая регистрация. Первая арена на 10 танков. Монетизация через подписку.</p>
+              <div class="roadmap-status current">⚡ В процессе</div>
+            </div>
+          </div>
+
+          <div class="roadmap-item" data-index="3">
+            <div class="roadmap-dot"></div>
+            <div class="roadmap-card">
+              <div class="roadmap-period text-muted">Q4 2025</div>
+              <h4 class="font-orbitron font-bold mt-1">Масштабирование</h4>
+              <p class="text-muted text-sm mt-2">2-я арена. Турниры. Международный рынок. 10 000+ пользователей.</p>
+            </div>
+          </div>
+
+          <div class="roadmap-item" data-index="4">
+            <div class="roadmap-dot"></div>
+            <div class="roadmap-card">
+              <div class="roadmap-period text-muted">2026</div>
+              <h4 class="font-orbitron font-bold mt-1">Глобальная сеть</h4>
+              <p class="text-muted text-sm mt-2">Франшиза. Арены в 10 странах. 100 000+ пользователей. IPO подготовка.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 7 — INVESTMENT
+    ═══════════════════════════════════════════ -->
+    <section id="invest" class="py-32 px-6 relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-accent/3 to-transparent"></div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="section-header text-center mb-20">
+          <span class="section-tag">Для инвесторов</span>
+          <h2 class="font-orbitron font-bold text-4xl md:text-5xl mt-4">ИНВЕСТИРУЙ<br/><span class="text-accent">В БУДУЩЕЕ</span></h2>
+          <p class="text-muted mt-4 max-w-xl mx-auto">Войди на нулевом конкурентном рынке с первым движущимся продуктом</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 mb-16">
+          <!-- Seed -->
+          <div class="invest-card">
+            <div class="invest-round-label">SEED ROUND</div>
+            <div class="invest-amount font-orbitron font-black text-5xl text-accent mt-4">$500K</div>
+            <div class="invest-equity text-muted mt-1">15% доля в компании</div>
+            <div class="divider my-6"></div>
+            <ul class="invest-perks">
+              <li><span class="perk-check">✓</span> Место в Advisory Board</li>
+              <li><span class="perk-check">✓</span> Доступ к финансовой отчётности</li>
+              <li><span class="perk-check">✓</span> Приоритет в будущих раундах</li>
+              <li><span class="perk-check">✓</span> VIP-доступ к арене навсегда</li>
+              <li><span class="perk-check">✓</span> Ежеквартальные звонки с командой</li>
+            </ul>
+            <a href="#contact" class="btn-primary w-full text-center mt-8 block">Обсудить Seed раунд</a>
+          </div>
+
+          <!-- Series A -->
+          <div class="invest-card invest-card-alt">
+            <div class="invest-round-label text-danger border-danger/30">SERIES A</div>
+            <div class="invest-amount font-orbitron font-black text-5xl text-white mt-4">$2M</div>
+            <div class="invest-equity text-muted mt-1">Масштабирование + международный выход</div>
+            <div class="divider my-6"></div>
+            <ul class="invest-perks">
+              <li><span class="perk-check text-danger">✓</span> Место в Совете директоров</li>
+              <li><span class="perk-check text-danger">✓</span> Участие в ключевых решениях</li>
+              <li><span class="perk-check text-danger">✓</span> Revenue share модель</li>
+              <li><span class="perk-check text-danger">✓</span> Совместный брендинг на аренах</li>
+              <li><span class="perk-check text-danger">✓</span> Эксклюзивные права на регион</li>
+            </ul>
+            <a href="#contact" class="btn-danger w-full text-center mt-8 block">Обсудить Series A</a>
+          </div>
+        </div>
+
+        <!-- Pitch deck CTA -->
+        <div class="text-center p-10 border border-accent/20 rounded-2xl bg-accent/5">
+          <h3 class="font-orbitron font-bold text-2xl mb-3">Получи полный Pitch Deck</h3>
+          <p class="text-muted mb-6">Финансовые модели, детальный план и анализ рынка — отправим на email в течение часа</p>
+          <a href="#contact" class="btn-primary inline-block">Запросить Pitch Deck</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 8 — TEAM
+    ═══════════════════════════════════════════ -->
+    <section id="team" class="py-32 px-6">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="section-header text-center mb-16">
+          <span class="section-tag">Люди</span>
+          <h2 class="font-orbitron font-bold text-4xl md:text-5xl mt-4">КОМАНДА</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="team-card">
+            <div class="team-avatar">
+              <div class="avatar-placeholder">CEO</div>
+            </div>
+            <h4 class="font-orbitron font-bold text-lg mt-4">Имя Фамилия</h4>
+            <div class="text-accent text-sm font-orbitron mt-1">CEO & Co-founder</div>
+            <p class="text-muted text-sm mt-3 leading-relaxed">Визионер проекта. Опыт в робототехнике и управлении стартапами.</p>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">
+              <div class="avatar-placeholder">CTO</div>
+            </div>
+            <h4 class="font-orbitron font-bold text-lg mt-4">Имя Фамилия</h4>
+            <div class="text-accent text-sm font-orbitron mt-1">CTO & Co-founder</div>
+            <p class="text-muted text-sm mt-3 leading-relaxed">Разработка системы управления танками и архитектуры платформы.</p>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">
+              <div class="avatar-placeholder">HW</div>
+            </div>
+            <h4 class="font-orbitron font-bold text-lg mt-4">Имя Фамилия</h4>
+            <div class="text-accent text-sm font-orbitron mt-1">Head of Hardware</div>
+            <p class="text-muted text-sm mt-3 leading-relaxed">Конструирование и интеграция камер, сенсоров и электроники.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 9 — CONTACT
+    ═══════════════════════════════════════════ -->
+    <section id="contact" class="py-32 px-6 relative">
+      <div class="absolute inset-0 grid-overlay opacity-10"></div>
+
+      <div class="max-w-xl mx-auto relative z-10">
+        <div class="section-header text-center mb-12">
+          <span class="section-tag">Контакт</span>
+          <h2 class="font-orbitron font-bold text-4xl md:text-6xl mt-4">ГОТОВЫ<br/><span class="text-accent">ОБСУДИТЬ?</span></h2>
+          <p class="text-muted mt-4">Оставьте контакт — свяжемся в течение 24 часов</p>
+        </div>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-group">
+            <label class="form-label">Ваше имя</label>
+            <input type="text" name="name" class="form-input" placeholder="Иван Петров" required />
+          </div>
+          <div class="form-group mt-4">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-input" placeholder="ivan@example.com" required />
+          </div>
+          <div class="form-group mt-4">
+            <label class="form-label">Телефон</label>
+            <input type="tel" name="phone" class="form-input" placeholder="+7 777 000 00 00" required />
+          </div>
+
+          <div class="form-group mt-4">
+            <button type="submit" class="btn-primary w-full mt-8 text-lg py-4">
+            <span id="form-btn-text">Отправить заявку</span>
+          </button>
+          </div>
+          <div id="form-success" class="hidden mt-4 text-center text-accent font-orbitron">✓ Заявка отправлена! Свяжемся с вами в течение 24 часов.</div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-border py-12 px-6">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="font-orbitron font-bold text-xl">
+          <span class="text-accent">RTA</span>
+          <span class="text-text/40 text-sm ml-2">REAL TANK ARENA</span>
+        </div>
+        <p class="text-muted text-sm">© 2025 RTA Platform. Все права защищены.</p>
+        <div class="flex items-center gap-4 text-muted text-sm">
+          <a href="#" class="hover:text-accent transition-colors">Telegram</a>
+          <a href="#" class="hover:text-accent transition-colors">LinkedIn</a>
+          <a href="#" class="hover:text-accent transition-colors">Email</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
